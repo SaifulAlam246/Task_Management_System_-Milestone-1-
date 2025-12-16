@@ -1,6 +1,11 @@
 import re
 from django import forms
 from django.contrib.auth.models import User
+from tasks.forms import FormMixin
+from django.contrib.auth.forms import AuthenticationForm
+
+
+
 class CustomRegistrationForm(forms.ModelForm):
     password1 = forms.CharField(widget=forms.PasswordInput)
     confirm_password = forms.CharField(widget=forms.PasswordInput)
@@ -41,3 +46,9 @@ class CustomRegistrationForm(forms.ModelForm):
         if password1 and confirm_password and password1 != confirm_password:
             raise forms.ValidationError("Passwords do not match.")
         return cleaned_data
+    
+
+
+class LoginForm(FormMixin, AuthenticationForm):
+    def __init__(self, *arg, **kwargs):
+        super().__init__(*arg, **kwargs)
