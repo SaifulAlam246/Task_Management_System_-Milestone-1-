@@ -5,7 +5,23 @@ from tasks.models import *
 from datetime import *
 from django.db.models import *
 from django.contrib import messages
+from django.contrib.auth.decorators import user_passes_test, login_required, permission_required
 # Create your views here.
+
+
+def is_manager(user):
+    return user.groups.filter(name='Manager').exists()
+
+
+def is_employee(user):
+    return user.groups.filter(name='User').exists()
+
+def is_admin(user):
+    return user.groups.filter(name='Admin').exists()
+
+
+
+# @user_passes_test(is_manager, login_url='no-permission')
 def manager_dashboard(request):
     tasks=Task.objects.select_related('details').prefetch_related('assigned_to').all()
     type=request.GET.get('type','all')
@@ -33,10 +49,11 @@ def manager_dashboard(request):
         "counts":counts
     }
 
-    return render(request,"dashboard/admin-dashboard.html",context)
+    return render(request,"dashboard/manager_dashboard.html",context)
 
+@login_required
 def user_dashboard(request):
-    return render(request,"dashboard/user-dashboard.html")
+    return render(request,"user-dashboard.html")
 
 def form_veiw(request):
     
@@ -90,3 +107,30 @@ def delete_task(request,id):
     else:
         messages.error(request,'Something went Wrong')
         return redirect('admin-dashboard')
+    
+
+@login_required
+@permission_required("tasks.view_task", login_url='no-permission')
+def task_details(request, task_id):
+    task = Task.objects.get(id=task_id)
+    status_choices = Task.STATUS_CHOICES
+
+    if request.method == 'POST':
+        selected_status = request.POST.get('task_status')
+        print(selected_status)
+        task.status = selected_status
+        task.save()
+        return redirect('task-details', task.id)
+
+    return render(request, 'task_details.html', {"task": task, 'status_choices': status_choices})
+
+@login_required
+def dashboard(request):
+    if is_admin(request.user):
+        return redirect('admin-dashboard')
+    elif is_employee(request.user):
+        return redirect('user-dashboard')
+    elif is_manager(request.user):
+        return redirect('manager-dashboard')
+    else:
+        return redirect('no-permission')

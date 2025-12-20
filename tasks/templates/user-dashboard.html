@@ -1,0 +1,178 @@
+{% extends "dashboard/dashboard.html" %}
+{% comment %} {% block title %} user_Dashboard {% endblock title %} {% endcomment %}
+{% block tasks %}
+<!-- TASK TABLE -->
+  <section class="grid md:grid-cols-2 lg:grid-cols-2 rounded-xl gap-4 bg-white shadow-md">
+    <!-- Today's Tasks Table -->
+    <div class="shadow-sm rounded-sm p-2">
+      <h3 class="ms-3 mb-2 text-3xl font-semibold">Today's Tasks</h3>
+      <!-- Today's Card 1 -->
+      <div class="p-2 flex justify-between">
+        <div class="flex items-center gap-1">
+          <div class="m-1 h-2 w-2 bg-green-500 rounded-full"></div>
+          <span class="font-semibold">Complete Project Proposal</span>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">High</p>
+        </div>
+      </div>
+      <!-- Today's Card 2 -->
+      <div class="p-2 flex justify-between">
+        <div class="flex items-center gap-1">
+          <div class="m-1 h-2 w-2 bg-yellow-500 rounded-full"></div>
+          <span class="font-semibold">Review Team updates</span>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Mideum</p>
+        </div>
+      </div>
+      <!-- Today's Card 3 -->
+      <div class="p-2 flex justify-between">
+        <div class="flex items-center gap-1">
+          <div class="m-1 h-2 w-2 bg-blue-500 rounded-full"></div>
+          <span class="font-semibold">Prepare for client meeting</span>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Low</p>
+        </div>
+      </div>
+    </div>
+    <!-- All task Table-->
+    <div class="shadow-sm rounded-sm p-2">
+      <h3 class="ms-3 text-3xl font-semibold">All Tasks</h3>
+      <div
+        class="grid grid-cols-4 p-4 border-b border-gray-100 text-sm text-gray-500"
+      >
+        <div>TASK TITLE</div>
+        <div>PRIORITY</div>
+        <div>TEAM</div>
+        <div>CREATED AT</div>
+      </div>
+      <!-- TASK-ITEM -->
+      <!-- Task-1 -->
+      <div class="divide-y divide-gray-100">
+        <div class="grid grid-cols-4 p-4 gap-4 items-center">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+            <div>
+              <span> Test Low Task </span>
+            </div>
+          </div>
+          <div>
+            <span class="px-3 py-2 rounded-full bg-blue-200 text-blue-600 text-sm"
+              >Low</span
+            >
+          </div>
+          <div>
+            <div class="flex -space-x-2">
+              <div
+                class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                CA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                MA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                BA
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="text-grey-500">9 Month ago</span>
+          </div>
+        </div>
+      </div>
+      <!-- Task-2 -->
+      <div class="divide-y divide-gray-100">
+        <div class="grid grid-cols-4 p-4 gap-4 items-center">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+            <div>
+              <span> Test Task </span>
+            </div>
+          </div>
+          <div>
+            <span class="px-3 py-2 rounded-full bg-gray-200 text-gray-600 text-sm"
+              >Normal</span
+            >
+          </div>
+          <div>
+            <div class="flex -space-x-2">
+              <div
+                class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                SA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                NA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                TA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                MA
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="text-grey-500">11 Month ago</span>
+          </div>
+        </div>
+      </div>
+      <!-- Task-3 -->
+      <div class="divide-y divide-gray-100">
+        <div class="grid grid-cols-4 p-4 gap-4 items-center">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+            <div>
+              <span> Live Task </span>
+            </div>
+          </div>
+          <div>
+            <span class="px-3 py-2 rounded-full bg-red-200 text-red-600 text-sm"
+              >High</span
+            >
+          </div>
+          <div>
+            <div class="flex -space-x-2">
+              <div
+                class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                HA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                WA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                BA
+              </div>
+              <div
+                class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white tx-sm border-2 border-white"
+              >
+                GA
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="text-grey-500">8 Month ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock tasks %}

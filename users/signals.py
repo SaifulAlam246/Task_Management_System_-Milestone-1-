@@ -13,7 +13,12 @@ def send_activation_email(sender, instance, created, **kwargs):
             settings.FRONTEND_URL}/users/activate/{instance.id}/{token}/"
 
         subject = 'Activate Your Account'
-        message = f'Hi {instance.username},\\n\\nPlease activate your account by clicking the link below:\\n {activation_url} \\\n\\nThank you!'
+        message = (
+            f"Hi {instance.username},\n\n"
+            f"Please activate your account by clicking the link below:\n"
+            f"{activation_url}\n\n"
+            f"Thank you!"
+        )
         recipient_list = [instance.email]
 
         try:

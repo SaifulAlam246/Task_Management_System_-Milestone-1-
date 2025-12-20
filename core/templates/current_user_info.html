@@ -6,6 +6,9 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>You have No permission.</h1>
+    <h1>Current User Information</h1>
+    <p>UserName: {{user.username}}</p>
+    <p>Email:{{user.email}}</p>
+    <p>Role: {{emp.groups.name|default:"No Role"}}</p>
 </body>
 </html>

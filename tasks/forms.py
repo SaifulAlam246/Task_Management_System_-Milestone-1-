@@ -78,7 +78,7 @@ class TaskModelForm(FormMixin,forms.ModelForm):
 class TaskDetailModelForm(FormMixin,forms.ModelForm):
       class Meta:
             model=TaskDetail
-            fields=['priority','notes']
+            fields=['priority','notes','asset']
 
       def __init__(self,*arg,**kwarg):
             super().__init__(*arg,**kwarg)
