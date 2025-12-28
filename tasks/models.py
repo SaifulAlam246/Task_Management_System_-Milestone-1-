@@ -52,7 +52,7 @@ class TaskDetail(models.Model):
         related_name='details',
     )
     # assigned_to = models.CharField(max_length=100)
-    asset=models.ImageField(upload_to='tasks_asset',blank=True,null=True,default='tasks_asset/default_img.jpg')
+    asset=models.ImageField(upload_to='tasks_asset',blank=True,null=True)
     priority = models.CharField(
         max_length=1, choices=PRIORITY_OPTIONS, default=LOW)
         

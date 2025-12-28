@@ -8,6 +8,9 @@ from django.contrib.auth.models import User,Group
 from django.contrib.auth.tokens import default_token_generator
 from django.contrib.auth.decorators import login_required,user_passes_test
 from django.db.models import Prefetch
+from django.contrib.auth.views import LoginView
+from django.views.generic import TemplateView,UpdateView
+from users.forms import EditProfileForm
 # Create your views here.
 
 def is_admin(user):
@@ -32,7 +35,36 @@ def sign_up(request):
 
     return render(request,'registration/register.html',{'form':form})      
 
+class ProfileView(TemplateView):
+    template_name = 'accounts/profile.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        context['username'] = user.username
+        context['email'] = user.email
+        context['name'] = user.get_full_name()
+
+        profile = getattr(user, 'profile', None)
+
+        if profile and profile.profile_image:
+            context['profile_image'] = profile.profile_image.url
+
+        return context
+
+class EditProfileView(UpdateView):
+    model = User
+    form_class = EditProfileForm
+    template_name = 'accounts/update_profile.html'
+    context_object_name = 'form'
+
+    def get_object(self):
+        return self.request.user
+
+    def form_valid(self, form):
+        form.save()
+        return redirect('profile')
 
 
 def sign_in(request):
@@ -46,10 +78,20 @@ def sign_in(request):
     return render(request, 'registration/login.html', {'form': form})
 
 
+class CustomLoginView(LoginView):
+    form_class=LoginForm
+
+    def get_success_url(self):
+        next_url=self.request.GET.get('next')
+        return next_url if next_url else super().get_success_url()
+
 @login_required
 def sign_out(request):
     if request.method == 'POST':
         logout(request)
+        return redirect('sign-up')
+    else:
+        messages.error(request,"Something Wrong Here.")
         return redirect('sign-up')
     
 def activate_user(request,user_id,token):
@@ -71,7 +113,6 @@ def admin_dashboard(request):
         Prefetch('groups', queryset=Group.objects.all(), to_attr='all_groups')
     ).all()
 
-    print(users)
 
     for user in users:
         if user.all_groups:

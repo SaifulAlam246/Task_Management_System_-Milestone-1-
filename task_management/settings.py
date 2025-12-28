@@ -150,3 +150,6 @@ FRONTEND_URL='http://127.0.0.1:8000'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL= '/users/sign-in/'
+LOGIN_REDIRECT_URL='/tasks/dashboard'
